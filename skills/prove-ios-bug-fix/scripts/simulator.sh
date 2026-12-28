@@ -12,6 +12,8 @@ ours() {
 
 case "${1:-}" in
   start)
+    # Some agents run commands in a sandbox the Simulator can't be reached from.
+    xcrun simctl list devices >/dev/null 2>&1 || { echo "Can't reach the Simulator. Either Xcode isn't set up, or this ran in a sandbox and has to run outside it." >&2; exit 2; }
     id=$(ours)
     if [ -z "$id" ]; then
       runtime=$(xcrun simctl list runtimes available | sed -nE 's/^iOS .* - (com\.apple\.CoreSimulator\.SimRuntime\.iOS[^ ]*).*/\1/p' | tail -1)

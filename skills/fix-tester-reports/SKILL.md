@@ -1,5 +1,5 @@
 ---
-name: fix-reports
+name: fix-tester-reports
 description: Works through the bug reports testers sent from inside an iOS app with Playback. Reads each one, finds the cause in the code, reproduces it, fixes it, shows it's fixed and closes it. Use when the user says testers left feedback, reports, notes or bugs, asks what's come in or what's still open, wants the feedback inbox checked or cleared, mentions Playback or shake to report, or gives a report's id (note_…).
 ---
 
@@ -42,7 +42,7 @@ name, their screenshot and their recording stay in Playback.
 
 3. **Check it's still there.** Compare the report's build with the code: it may be fixed already.
 
-4. **Reproduce it, fix it, prove it.** Use the `prove-fix` skill: it plays the steps in the Simulator
+4. **Reproduce it, fix it, prove it.** Use the `prove-ios-bug-fix` skill: it plays the steps in the Simulator
    before and after the change. If it can't be shown on screen, write a test that fails first, or say
    plainly that it isn't reproduced and what the fix is based on.
 

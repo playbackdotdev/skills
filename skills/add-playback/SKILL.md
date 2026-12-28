@@ -94,7 +94,7 @@ Tell the user what you marked and what you weren't sure of. It's their call.
 
 Build it, then look inside the built app for `Playback.plist` and `Frameworks/PlaybackKit.framework`.
 
-Then send a test report, using the `prove-fix` skill's scripts (in the `prove-fix` folder beside this
+Then send a test report, using the `prove-ios-bug-fix` skill's scripts (in the `prove-ios-bug-fix` folder beside this
 one). Go to a screen with something private on it first, so the hiding is tested too:
 
 ```swift
@@ -107,7 +107,7 @@ extension Player {
 ```
 
 ```bash
-../prove-fix/scripts/play.sh --sim "$(../prove-fix/scripts/simulator.sh start)" \
+../prove-ios-bug-fix/scripts/play.sh --sim "$(../prove-ios-bug-fix/scripts/simulator.sh start)" \
   --app <the built .app> --steps <Steps.swift> --out <temporary folder>
 ```
 
@@ -119,7 +119,7 @@ https://playback.dev/docs/connect so you can read reports next time.
 If nothing arrives, the app's log says why:
 
 ```bash
-xcrun simctl spawn <simulator> log show --last 5m --info --predicate 'subsystem == "PlaybackKit"'
+xcrun simctl spawn "$(../prove-ios-bug-fix/scripts/simulator.sh start)" log show --last 5m --info --predicate 'subsystem == "PlaybackKit"'
 ```
 
 `Ready.` means it started. If it didn't, or a report couldn't go, it says so and why. Nothing at all

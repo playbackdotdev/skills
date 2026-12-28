@@ -17,6 +17,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$sim" ] && [ -d "$app" ] && [ -f "$steps" ] && [ -n "$out" ] || { sed -n '2,6p' "$0" >&2; exit 2; }
+xcrun simctl list devices >/dev/null 2>&1 || { echo "Can't reach the Simulator. Either Xcode isn't set up, or this ran in a sandbox and has to run outside it." >&2; exit 2; }
 
 id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist") || { echo "$app isn't a built app." >&2; exit 2; }
 mkdir -p "$out" && out=$(cd "$out" && pwd)

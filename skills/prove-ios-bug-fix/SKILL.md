@@ -1,5 +1,5 @@
 ---
-name: prove-fix
+name: prove-ios-bug-fix
 description: Shows that a bug in an iOS app is real and that a fix works, by playing the same steps in the Simulator before and after the change, with a video and a picture of each. Use when a bug from a Playback report or anyone else needs reproducing, when the user asks "does this actually fix it", "prove it", "show me before and after" or wants evidence for a pull request, and as part of fixing any bug that can be seen on screen. Works with Swift and React Native apps, and needs only Xcode.
 ---
 
@@ -17,19 +17,20 @@ user's project. Keep the recordings where the user can find them later: `<proof>
 If you've already changed the code, build the version from before in a separate copy
 (`git worktree add <folder> <commit>`), so nobody's work is disturbed.
 
-```bash
-scripts/simulator.sh start
-```
+`scripts/simulator.sh start` prints the id of a simulator called "Playback", which it makes the first
+time. Use it rather than one the user has open: each go reinstalls the app, which clears its data.
+Leave it inside the commands, as below, rather than copying the id out: one wrong letter and nothing
+is found.
 
-This prints the id of a simulator called "Playback", which it makes the first time. Use it rather
-than one the user has open: each go reinstalls the app, which clears its data.
+If it says it can't reach the Simulator, your commands are running in a sandbox. Ask the user to let
+`simulator.sh`, `play.sh` and `xcodebuild` run outside it.
 
 If `.playback/run.md` is in the project, it says how to build and what to know about running it.
 Otherwise work it out (`xcodebuild -list`), then build for that simulator into a folder of its own:
 
 ```bash
-xcodebuild build -quiet -project App.xcodeproj -scheme App -destination "id=<simulator>" \
-  -derivedDataPath <temporary folder>/before
+xcodebuild build -quiet -project App.xcodeproj -scheme App \
+  -destination "id=$(scripts/simulator.sh start)" -derivedDataPath <temporary folder>/before
 ```
 
 The app is in `<temporary folder>/before/Build/Products/Debug-iphonesimulator/`. For React Native,
@@ -38,7 +39,7 @@ the same code from Metro.
 
 ## 2. Write the steps
 
-Put them in a file outside the project. A report's "Steps to reproduce" turn into these nearly word
+Put them in a file outside the project, with no imports. A report's "Steps to reproduce" turn into these nearly word
 for word: `Tapped Button “Add Flat white”` is `t.tap("Add Flat white")`. Leave out lines that only
 say what happened as a result (`Went to “Basket”`).
 
@@ -76,7 +77,8 @@ provides. If there isn't one, stop and ask for one: never use a real person's.
 ## 3. See it fail
 
 ```bash
-scripts/play.sh --sim <simulator> --app <before>/App.app --steps <Steps.swift> --out <proof>/before
+scripts/play.sh --sim "$(scripts/simulator.sh start)" --app <before>/App.app \
+  --steps <Steps.swift> --out <proof>/before
 ```
 
 | Ends with | Means |

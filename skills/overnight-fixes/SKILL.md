@@ -10,7 +10,7 @@ ask, so it does less: it never merges, and it leaves anything doubtful for the m
 
 ## Set it up
 
-1. **Try one now.** Fix one open report with `fix-reports` while the user is here. It shows whether
+1. **Try one now.** Fix one open report with `fix-tester-reports` while the user is here. It shows whether
    the app builds, whether it needs a test account, and which approvals come up. If there are no
    reports, use any small known bug. If this doesn't work now, it won't at night: sort it out first.
 
@@ -47,7 +47,7 @@ ask, so it does less: it never merges, and it leaves anything doubtful for the m
 
 ## The run
 
-Follow `fix-reports` and `prove-fix`, with these differences.
+Follow `fix-tester-reports` and `prove-ios-bug-fix`, with these differences.
 
 **Before starting**
 - See what became of earlier fixes. Their branches are named `playback/<report id>`:

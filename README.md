@@ -5,8 +5,8 @@
 | Skill | What it does |
 |:--|:--|
 | `add-playback` | Adds Playback to your app, hides private screens and sends a test report to check it works |
-| `fix-reports` | Works through what testers sent: finds the cause, fixes it, closes the report |
-| `prove-fix` | Plays the tester's steps in the Simulator before and after the fix, and records both |
+| `fix-tester-reports` | Works through what testers sent: finds the cause, fixes it, closes the report |
+| `prove-ios-bug-fix` | Plays the tester's steps in the Simulator before and after the fix, and records both |
 | `overnight-fixes` | Sets up a nightly run on your Mac that leaves draft pull requests for the morning |
 
 You need a Mac with Xcode, and an app for iOS 17 or later in Swift or React Native.
@@ -50,6 +50,8 @@ Then add the connection. In Cursor it goes in `.cursor/mcp.json`:
 - "Prove this fixes the report about the basket total."
 - "Fix new reports overnight and have pull requests ready in the morning."
 
+Codex picks a skill by its name alone, so it can miss one. If it does, name it: "Use `$prove-ios-bug-fix` to check this."
+
 ## Signing in
 
 The plugin connects to `https://api.playback.dev/mcp`. The first time, your browser opens and you choose which app it can see. There's no key to copy. If you're new to Playback, your account and first app are made on the way.
@@ -57,7 +59,7 @@ The plugin connects to `https://api.playback.dev/mcp`. The first time, your brow
 ## What it does on your Mac
 
 - **`add-playback`** adds the PlaybackKit package to your app, from GitHub or npm. Testers' reports then go from your app to Playback.
-- **`prove-fix`** makes a simulator called "Playback" and uses only that one, so yours are left alone. Nothing is added to your project. Recordings are kept in `Movies/Playback` and aren't sent to Playback.
+- **`prove-ios-bug-fix`** makes a simulator called "Playback" and uses only that one, so yours are left alone. Nothing is added to your project. Recordings are kept in `Movies/Playback` and aren't sent to Playback. Codex asks before letting it use the Simulator, as that's outside its sandbox.
 - **For a pull request on GitHub,** it puts the two recordings on a branch called `playback-proof`, which is never merged. They show your app in the Simulator, never a tester's phone.
 - **`overnight-fixes`** works in a separate copy of your project, opens drafts only and never merges. Your Mac has to be awake, with your agent's app open.
 

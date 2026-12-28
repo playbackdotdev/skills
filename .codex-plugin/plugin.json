@@ -1,0 +1,42 @@
+{
+  "name": "playback",
+  "version": "1.1.0",
+  "description": "Read, fix and close the bug reports your iOS testers send from inside the app.",
+  "author": {
+    "name": "Rebase Technologies Ltd",
+    "email": "hello@playback.dev"
+  },
+  "homepage": "https://playback.dev/docs/connect",
+  "license": "MIT",
+  "keywords": [
+    "ios",
+    "swift",
+    "react-native",
+    "testflight",
+    "feedback",
+    "bug-reports",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Playback",
+    "shortDescription": "Fix bugs your testers report",
+    "longDescription": "Testers shake the phone and report a bug from inside your iOS app. Playback gives your agent the report, and the skills to reproduce it, fix it and show it's fixed.",
+    "developerName": "Rebase Technologies Ltd",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png",
+    "websiteURL": "https://playback.dev",
+    "supportURL": "https://playback.dev/docs",
+    "privacyPolicyURL": "https://playback.dev/privacy",
+    "termsOfServiceURL": "https://playback.dev/terms",
+    "defaultPrompt": [
+      "Work through the open Playback reports"
+    ]
+  }
+}

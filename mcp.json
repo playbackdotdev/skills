@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "playback": {
+      "type": "http",
+      "url": "https://api.playback.dev/mcp"
+    }
+  }
+}

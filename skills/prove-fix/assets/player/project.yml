@@ -1,0 +1,23 @@
+# Player.xcodeproj is made from this with XcodeGen, and is what the skill uses. Nobody needs XcodeGen to run it.
+name: Player
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Player:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.playback.player
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: "-"
+schemes:
+  Player:
+    build:
+      targets:
+        Player: [test]
+    test:
+      targets: [Player]

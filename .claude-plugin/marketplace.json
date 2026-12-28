@@ -1,7 +1,7 @@
 {
   "name": "playback",
   "description": "Playback for coding agents: fix the bugs your iOS testers report.",
-  "owner": { "name": "Rebase Technologies Ltd", "email": "hello@playback.dev" },
+  "owner": { "name": "Playback", "email": "hello@playback.dev" },
   "plugins": [
     {
       "name": "playback",

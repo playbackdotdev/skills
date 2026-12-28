@@ -1,10 +1,10 @@
 {
   "name": "playback",
   "displayName": "Playback",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Read, fix and close the bug reports your iOS testers send from inside the app.",
   "author": {
-    "name": "Rebase Technologies Ltd",
+    "name": "Playback",
     "email": "hello@playback.dev"
   },
   "homepage": "https://playback.dev/docs/connect",
